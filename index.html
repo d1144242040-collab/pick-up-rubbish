@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDGs 不塑永續-淨灘</title>
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: "Microsoft JhengHei", sans-serif;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: white;
+      text-shadow: 2px 2px 4px #000;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 28px;
+      font-weight: 900;
+      margin: 0;
+    }
+
+    #score {
+      font-size: 20px;
+    }
+
+    .trash {
+      position: absolute;
+      width: 50px;
+      height: 50px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .trash:hover {
+      transform: scale(1.2);
+    }
+
+    #message {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px 60px;
+      border-radius: 15px;
+      font-size: 24px;
+      font-weight: bold;
+      color: #00695c;
+      display: none;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>SDGs 不塑永續-淨灘</h1>
+    <div id="score">分數：0</div>
+  </header>
+
+  <div id="game"></div>
+  <div id="message"></div>
+
+  <script>
+    const trashImages = [
+      { src: "https://cdn-icons-png.flaticon.com/512/1041/1041384.png", score: 10 }, // 保特瓶
+      { src: "https://cdn-icons-png.flaticon.com/512/565/565547.png", score: 8 }, // 紙類
+      { src: "https://cdn-icons-png.flaticon.com/512/3159/3159066.png", score: 12 }, // 餐盒
+      { src: "https://cdn-icons-png.flaticon.com/512/616/616408.png", score: 6 }, // 塑膠袋
+      { src: "https://cdn-icons-png.flaticon.com/512/1465/1465273.png", score: 15 }, // 保麗龍
+      { src: "https://cdn-icons-png.flaticon.com/512/3082/3082039.png", score: 9 }  // 飲料杯
+    ];
+
+    const gameArea = document.getElementById("game");
+    const scoreDisplay = document.getElementById("score");
+    const messageBox = document.getElementById("message");
+    let totalTrash = 50;
+    let currentScore = 0;
+
+    function createTrash() {
+      for (let i = 0; i < totalTrash; i++) {
+        const trashType = trashImages[Math.floor(Math.random() * trashImages.length)];
+        const img = document.createElement("img");
+        img.src = trashType.src;
+        img.classList.add("trash");
+
+        const gameWidth = window.innerWidth;
+        const gameHeight = window.innerHeight;
+
+        const x = Math.random() * (gameWidth - 80);
+        const y = Math.random() * (gameHeight / 2) + (gameHeight / 2 - 100);
+        const rotation = Math.random() * 360;
+
+        img.style.left = `${x}px`;
+        img.style.top = `${y}px`;
+        img.style.transform = `rotate(${rotation}deg)`;
+
+        img.dataset.score = trashType.score;
+
+        img.addEventListener("click", () => {
+          currentScore += parseInt(img.dataset.score);
+          scoreDisplay.textContent = `分數：${currentScore}`;
+          img.remove();
+          totalTrash--;
+
+          if (totalTrash === 0) {
+            showMessage("任務成功！前往下一關！");
+          }
+        });
+
+        gameArea.appendChild(img);
+      }
+    }
+
+    function showMessage(text) {
+      messageBox.textContent = text;
+      messageBox.style.display = "block";
+    }
+
+    createTrash();
+  </script>
+</body>
+</html>
